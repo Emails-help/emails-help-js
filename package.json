@@ -1,6 +1,6 @@
 {
   "name": "emails-help",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Resolve IMAP and SMTP settings for any email address or domain — and find out how certain the answer actually is. Zero runtime dependencies.",
   "keywords": [
     "email",
