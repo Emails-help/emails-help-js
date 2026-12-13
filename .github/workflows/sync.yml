@@ -1,0 +1,43 @@
+name: Sync dataset from emails.help
+
+# Weekly, and on demand: pull the live dataset, check it still builds and
+# passes the tests, and open a pull request if it changed. Publishing to npm
+# stays a deliberate, manual step.
+
+on:
+  schedule:
+    - cron: '41 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run typecheck
+      - run: npm test
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: sync/site-dataset
+          delete-branch: true
+          add-paths: |
+            data/**
+            src/**
+          commit-message: 'Sync the dataset from emails.help'
+          author: Emails.help <contact@emails.help>
+          committer: Emails.help <contact@emails.help>
+          title: 'Sync the dataset from emails.help'
+          body: |
+            Pulled from https://emails.help/api/email-providers.json by the weekly sync. Typecheck and tests passed.
+
+            After merging, publish a new version to npm so users get the updated settings.
