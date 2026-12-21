@@ -5,8 +5,8 @@ import type { Resolution, Security, Server, SmtpServer } from './types.ts';
  * The emails.help dataset: one row per mail service, every value traceable
  * to the provider's own documentation.
  *
- * A copy is bundled with each release. `npm run sync` refreshes it before
- * publishing. Consumers who want the newest rows without waiting for a
+ * A copy is bundled with each release. `npm run sync` refreshes it for
+ * review before publishing. Consumers who want the newest rows without waiting for a
  * release can pass `{ live: true }`, but the bundled copy is the default
  * because an offline lookup that cannot fail is worth more than a few weeks
  * of freshness.
