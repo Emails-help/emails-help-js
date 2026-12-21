@@ -1,6 +1,6 @@
 {
   "name": "emails-help",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Resolve IMAP and SMTP settings for any email address or domain — and find out how certain the answer actually is. Zero runtime dependencies.",
   "keywords": [
     "email",
@@ -53,7 +53,7 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test test/*.test.mjs",
-    "prepublishOnly": "npm run sync && npm run typecheck && npm test"
+    "prepublishOnly": "node scripts/sync.mjs --check && npm run typecheck && npm test"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
