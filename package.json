@@ -1,6 +1,7 @@
 {
   "name": "emails-help",
-  "version": "0.3.0",
+  "version": "0.3.1",
+  "mcpName": "io.github.Emails-help/emails-help-mcp",
   "description": "Resolve and check IMAP and SMTP settings for any email address or domain, and find out how certain the answer is. Includes an MCP server for AI assistants. Zero runtime dependencies.",
   "keywords": [
     "email",
