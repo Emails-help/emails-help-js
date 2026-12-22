@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Emails-help/emails-help-mcp",
+  "title": "Emails.help",
+  "description": "Look up and verify IMAP, POP3 and SMTP settings against provider documentation.",
+  "repository": {
+    "url": "https://github.com/Emails-help/emails-help-js",
+    "source": "github"
+  },
+  "websiteUrl": "https://emails.help/developers",
+  "version": "0.3.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "emails-help",
+      "version": "0.3.1",
+      "runtimeHint": "npx",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "-y"
+        },
+        {
+          "type": "named",
+          "name": "-p"
+        }
+      ],
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "emails-help-mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
