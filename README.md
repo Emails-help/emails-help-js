@@ -137,6 +137,44 @@ interface Resolution {
 
 `trail` records every method tried and what it returned. Paste it into a bug report.
 
+## Check settings you already have
+
+`checkSettings` compares a host, port and encryption setting with what the provider documents, and with rules that hold everywhere (no server answers STARTTLS on 465, and `secure: true` on 587 fails the handshake). It returns `correct`, `wrong` or `unverifiable`, and never calls a value correct that the provider does not state.
+
+```js
+import { resolve, checkSettings } from 'emails-help';
+
+const settings = await resolve('me@aol.com');
+const check = checkSettings(settings, { protocol: 'smtp', host: 'smtp.aol.com', port: 587, security: true });
+// check.verdict === 'wrong'
+// check.problems: ['Port 587 starts unencrypted and upgrades with STARTTLS. ...']
+```
+
+`security` accepts the spellings libraries use: `ssl`, `tls`, `starttls`, `none`, or Nodemailer's `true` and `false`.
+
+## For AI assistants (MCP)
+
+The package includes a [Model Context Protocol](https://modelcontextprotocol.io) server, so AI assistants and code editors that support MCP can look settings up instead of guessing them.
+
+```json
+{
+  "mcpServers": {
+    "emails-help": {
+      "command": "npx",
+      "args": ["-y", "-p", "emails-help", "emails-help-mcp"]
+    }
+  }
+}
+```
+
+| Tool | What it does |
+|---|---|
+| `get_email_settings` | IMAP, POP3 and SMTP settings for an address or domain, with confidence, sign-in notes and sources |
+| `check_email_settings` | Checks a host, port and encryption setting, as above |
+| `list_email_providers` | The providers in the bundled dataset, with the date each was last checked |
+
+It reads only public data and never asks for a password. Set `EMAILS_HELP_LIVE=1` in its environment to use the newest dataset from emails.help instead of the bundled copy.
+
 ## CLI
 
 ```

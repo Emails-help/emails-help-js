@@ -1,7 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'tsup';
 
+const { version } = JSON.parse(readFileSync('./package.json', 'utf8'));
+
 export default defineConfig({
-  entry: ['src/index.ts', 'src/cli.ts'],
+  entry: ['src/index.ts', 'src/cli.ts', 'src/mcp.ts'],
+  define: { 'process.env.EMAILS_HELP_PKG_VERSION': JSON.stringify(version) },
   format: ['esm', 'cjs'],
   dts: true,
   clean: true,

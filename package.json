@@ -1,7 +1,7 @@
 {
   "name": "emails-help",
-  "version": "0.2.2",
-  "description": "Resolve IMAP and SMTP settings for any email address or domain — and find out how certain the answer actually is. Zero runtime dependencies.",
+  "version": "0.3.0",
+  "description": "Resolve and check IMAP and SMTP settings for any email address or domain, and find out how certain the answer is. Includes an MCP server for AI assistants. Zero runtime dependencies.",
   "keywords": [
     "email",
     "imap",
@@ -13,7 +13,10 @@
     "thunderbird",
     "mail-settings",
     "email-settings",
-    "mx"
+    "mx",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents"
   ],
   "author": "emails.help (https://emails.help)",
   "homepage": "https://emails.help",
@@ -41,7 +44,8 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "emails-help": "./dist/cli.js"
+    "emails-help": "./dist/cli.js",
+    "emails-help-mcp": "./dist/mcp.js"
   },
   "files": [
     "dist",
