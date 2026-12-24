@@ -4,6 +4,7 @@ Resolve IMAP and SMTP settings for any email address or domain — and find out 
 
 [![npm](https://img.shields.io/npm/v/emails-help.svg)](https://www.npmjs.com/package/emails-help)
 [![license](https://img.shields.io/npm/l/emails-help.svg)](./LICENSE)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/emails-help/emails-help-js)
 
 ```bash
 npx emails-help someone@fastmail.com
